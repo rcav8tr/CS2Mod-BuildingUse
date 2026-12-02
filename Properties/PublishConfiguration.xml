@@ -246,10 +246,10 @@ The following mods were used extensively in the development of this mod:
     <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/building-use.1716181/" />
 
     <!-- Version of the mod.  Copied from assembly Version. -->
-    <ModVersion Value="2.1.1" />
+    <ModVersion Value="2.1.2" />
 
     <!-- Recommended version of the base game to use the mod. -->
-    <GameVersion Value="1.6.2*" />
+    <GameVersion Value="1.7.0*" />
 
     <!-- Dependency for the mod.  Can be set multiple times. -->
     <Dependency Id="" />
@@ -260,14 +260,13 @@ The following mods were used extensively in the development of this mod:
 
     <!-- Change log.  Copied from ChangeLog.md file.  Supports minimal markdown subset. -->
     <ChangeLog>
-- Update for game version 1.6.2.
+- Restore performance optimizations that were accidentally lost on last update.
+- Save settings when changed.
+- Update for game version 1.7.0.
 </ChangeLog>
 
     <!-- External links.  Can be set multiple times. -->
-    <!-- Supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab, gofundme. -->
+    <!-- Supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky". -->
     <ExternalLink Type="github" Url="https://github.com/rcav8tr/CS2Mod-BuildingUse" />
     <ExternalLink Type="discord" Url="https://discord.com/channels/1024242828114673724/1427010571005460593/1427010571005460593" />
-
-    <!-- Access Control Level.  Supported values: Public, Private, Unlisted -->
-    <AccessLevel Value="Public" />
 </Publish>

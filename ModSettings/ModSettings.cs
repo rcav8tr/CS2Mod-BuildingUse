@@ -1,6 +1,7 @@
 ﻿using Colossal.IO.AssetDatabase;
 using Game.Modding;
 using Game.Settings;
+using System.Windows.Markup;
 
 namespace BuildingUse
 {
@@ -18,6 +19,10 @@ namespace BuildingUse
 
         // Whether or not settings are loaded.
         private bool _loaded = false;
+        public void Loaded()
+        {
+            _loaded = true;
+        }
 
         // Constructor.
         public ModSettings(IMod mod) : base(mod)
@@ -44,13 +49,9 @@ namespace BuildingUse
             ProductionMaxColor200Percent = false;
         }
 
-        /// <summary>
-        /// Set loaded flag.
-        /// </summary>
-        public void Loaded()
-        {
-            _loaded = true;
-        }
+        // Normally, settings are saved only when the game exits normally.
+        // If the game crashes, then changed settings are not saved.
+        // To prevent this, every setting has a set accessor that saves all settings when the setting is changed.
 
         // Gradient color choices for zoned buildings (i.e. residential, commercial, industrial, and office).
         public enum ZonedBuildingColorChoice
@@ -65,8 +66,8 @@ namespace BuildingUse
         [SettingsUISection(GroupGeneral)]
         public ZonedBuildingColorChoice ZonedBuildingColor
         {
-            get { return _zonedBuildingColorChoice; }
-            set { _zonedBuildingColorChoice = value; SetInfomodeColors(); }
+            get => _zonedBuildingColorChoice;
+            set { _zonedBuildingColorChoice = value; SetInfomodeColors(); Save(); }
         }
 
         // Gradient color choices for service buildings.
@@ -83,8 +84,8 @@ namespace BuildingUse
         [SettingsUISection(GroupGeneral)]
         public ServiceBuildingColorChoice ServiceBuildingColor
         {
-            get { return _serviceBuildingColorChoice; }
-            set { _serviceBuildingColorChoice = value; SetInfomodeColors(); }
+            get => _serviceBuildingColorChoice;
+            set { _serviceBuildingColorChoice = value; SetInfomodeColors(); Save(); }
         }
 
         // Gradient color choices for Production infoview.
@@ -101,8 +102,8 @@ namespace BuildingUse
         [SettingsUISection(GroupGeneral)]
         public ProductionInfoviewColorChoice ProductionInfoviewColor
         {
-            get { return _productionInfoviewColorChoice; }
-            set { _productionInfoviewColorChoice = value; SetInfomodeColors(); }
+            get => _productionInfoviewColorChoice;
+            set { _productionInfoviewColorChoice = value; SetInfomodeColors(); Save(); }
         }
 
         // Whether or not to reverse the colors.
@@ -111,28 +112,28 @@ namespace BuildingUse
         [SettingsUISection(GroupGeneral)]
         public bool ReverseColors
         {
-            get { return _reverseColors; }
-            set { _reverseColors = value; SetInfomodeColors(); }
+            get => _reverseColors;
+            set { _reverseColors = value; SetInfomodeColors(); Save(); }
         }
 
         // Display mod version in settings.
         [SettingsUISection(GroupAbout)]
-        public string ModVersion { get { return ModAssemblyInfo.Version; } }
+        public string ModVersion { get => ModAssemblyInfo.Version; }
 
 
         // Whether or not to count vehicles in use and in maintenance.
-        [SettingsUIHidden]
-        public bool CountVehiclesInUse { get; set; }
-        [SettingsUIHidden]
-        public bool CountVehiclesInMaintenance { get; set; }
+        private bool _countVehiclesInUse;
+        private bool _countVehiclesInMaintenance;
+        [SettingsUIHidden] public bool CountVehiclesInUse         { get => _countVehiclesInUse;         set { _countVehiclesInUse         = value; Save(); } }
+        [SettingsUIHidden] public bool CountVehiclesInMaintenance { get => _countVehiclesInMaintenance; set { _countVehiclesInMaintenance = value; Save(); } }
 
         // Efficiency and Production max color 200 percent.
         // True means max color is 200 percent.
         // False means default of 100 percent.
-        [SettingsUIHidden]
-        public bool EfficiencyMaxColor200Percent { get; set; }
-        [SettingsUIHidden]
-        public bool ProductionMaxColor200Percent { get; set; }
+        private bool _efficiencyMaxColor200Percent;
+        private bool _productionMaxColor200Percent;
+        [SettingsUIHidden] public bool EfficiencyMaxColor200Percent { get => _efficiencyMaxColor200Percent; set { _efficiencyMaxColor200Percent = value; Save(); } }
+        [SettingsUIHidden] public bool ProductionMaxColor200Percent { get => _productionMaxColor200Percent; set { _productionMaxColor200Percent = value; Save(); } }
 
         /// <summary>
         /// Set infomode colors.
@@ -144,6 +145,22 @@ namespace BuildingUse
             if (_loaded)
             {
                 BUInfoviewDatas.instance.SetInfomodeColors();
+            }
+        }
+
+        /// <summary>
+        /// Save settings.
+        /// </summary>
+        private void Save()
+        {
+            // Settings must be loaded.
+            // This prevents saving while settings are being initialized.
+            if (_loaded)
+            {
+                // For unknown reasons, calling ApplyAndSave here does not immediately write settings to the file for this mod.
+                // So save settings for the game and all mods.
+                // Unfortunately, this causes a very brief pause in the game.
+                AssetDatabase.global.SaveSettings();
             }
         }
     }
