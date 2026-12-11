@@ -49,10 +49,6 @@ namespace BuildingUse
             ProductionMaxColor200Percent = false;
         }
 
-        // Normally, settings are saved only when the game exits normally.
-        // If the game crashes, then changed settings are not saved.
-        // To prevent this, every setting has a set accessor that saves all settings when the setting is changed.
-
         // Gradient color choices for zoned buildings (i.e. residential, commercial, industrial, and office).
         public enum ZonedBuildingColorChoice
         {
@@ -67,7 +63,7 @@ namespace BuildingUse
         public ZonedBuildingColorChoice ZonedBuildingColor
         {
             get => _zonedBuildingColorChoice;
-            set { _zonedBuildingColorChoice = value; SetInfomodeColors(); Save(); }
+            set { _zonedBuildingColorChoice = value; SetInfomodeColors(); }
         }
 
         // Gradient color choices for service buildings.
@@ -85,7 +81,7 @@ namespace BuildingUse
         public ServiceBuildingColorChoice ServiceBuildingColor
         {
             get => _serviceBuildingColorChoice;
-            set { _serviceBuildingColorChoice = value; SetInfomodeColors(); Save(); }
+            set { _serviceBuildingColorChoice = value; SetInfomodeColors(); }
         }
 
         // Gradient color choices for Production infoview.
@@ -103,7 +99,7 @@ namespace BuildingUse
         public ProductionInfoviewColorChoice ProductionInfoviewColor
         {
             get => _productionInfoviewColorChoice;
-            set { _productionInfoviewColorChoice = value; SetInfomodeColors(); Save(); }
+            set { _productionInfoviewColorChoice = value; SetInfomodeColors(); }
         }
 
         // Whether or not to reverse the colors.
@@ -113,7 +109,7 @@ namespace BuildingUse
         public bool ReverseColors
         {
             get => _reverseColors;
-            set { _reverseColors = value; SetInfomodeColors(); Save(); }
+            set { _reverseColors = value; SetInfomodeColors(); }
         }
 
         // Display mod version in settings.
@@ -122,18 +118,14 @@ namespace BuildingUse
 
 
         // Whether or not to count vehicles in use and in maintenance.
-        private bool _countVehiclesInUse;
-        private bool _countVehiclesInMaintenance;
-        [SettingsUIHidden] public bool CountVehiclesInUse         { get => _countVehiclesInUse;         set { _countVehiclesInUse         = value; Save(); } }
-        [SettingsUIHidden] public bool CountVehiclesInMaintenance { get => _countVehiclesInMaintenance; set { _countVehiclesInMaintenance = value; Save(); } }
+        [SettingsUIHidden] public bool CountVehiclesInUse         { get; set; }
+        [SettingsUIHidden] public bool CountVehiclesInMaintenance { get; set; }
 
         // Efficiency and Production max color 200 percent.
         // True means max color is 200 percent.
         // False means default of 100 percent.
-        private bool _efficiencyMaxColor200Percent;
-        private bool _productionMaxColor200Percent;
-        [SettingsUIHidden] public bool EfficiencyMaxColor200Percent { get => _efficiencyMaxColor200Percent; set { _efficiencyMaxColor200Percent = value; Save(); } }
-        [SettingsUIHidden] public bool ProductionMaxColor200Percent { get => _productionMaxColor200Percent; set { _productionMaxColor200Percent = value; Save(); } }
+        [SettingsUIHidden] public bool EfficiencyMaxColor200Percent { get; set; }
+        [SettingsUIHidden] public bool ProductionMaxColor200Percent { get; set; }
 
         /// <summary>
         /// Set infomode colors.
@@ -145,22 +137,6 @@ namespace BuildingUse
             if (_loaded)
             {
                 BUInfoviewDatas.instance.SetInfomodeColors();
-            }
-        }
-
-        /// <summary>
-        /// Save settings.
-        /// </summary>
-        private void Save()
-        {
-            // Settings must be loaded.
-            // This prevents saving while settings are being initialized.
-            if (_loaded)
-            {
-                // For unknown reasons, calling ApplyAndSave here does not immediately write settings to the file for this mod.
-                // So save settings for the game and all mods.
-                // Unfortunately, this causes a very brief pause in the game.
-                AssetDatabase.global.SaveSettings();
             }
         }
     }

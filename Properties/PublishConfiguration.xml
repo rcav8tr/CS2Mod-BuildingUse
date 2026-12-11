@@ -246,7 +246,7 @@ The following mods were used extensively in the development of this mod:
     <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/building-use.1716181/" />
 
     <!-- Version of the mod.  Copied from assembly Version. -->
-    <ModVersion Value="2.1.2" />
+    <ModVersion Value="2.1.3" />
 
     <!-- Recommended version of the base game to use the mod. -->
     <GameVersion Value="1.7.0*" />
@@ -260,9 +260,7 @@ The following mods were used extensively in the development of this mod:
 
     <!-- Change log.  Copied from ChangeLog.md file.  Supports minimal markdown subset. -->
     <ChangeLog>
-- Restore performance optimizations that were accidentally lost on last update.
-- Save settings when changed.
-- Update for game version 1.7.0.
+- Update how settings are handled.
 </ChangeLog>
 
     <!-- External links.  Can be set multiple times. -->

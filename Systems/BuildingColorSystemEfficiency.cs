@@ -9,7 +9,7 @@ using Unity.Mathematics;
 namespace BuildingUse
 {
     /// <summary>
-    /// Partial system to set building colors for Employees infoview.
+    /// Partial system to set building colors for Efficiency infoview.
     /// </summary>
     public partial class BuildingColorSystem : GameSystemBase
     {

@@ -1,3 +1,1 @@
-﻿- Restore performance optimizations that were accidentally lost on last update.
-- Save settings when changed.
-- Update for game version 1.7.0.
+﻿- Update how settings are handled.
